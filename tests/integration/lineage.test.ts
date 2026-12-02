@@ -48,7 +48,7 @@ test("completed follow-up after process restart resumes the SDK agent", async ()
   expect(stored.state).toBe("completed");
   expect(stored.sdkAgentId).toBe(agentId);
   expect(stored.pendingToolIds).toEqual([]);
-  expect(stored.modelParams).toEqual([{ id: "effort", value: "xhigh" }]);
+  expect(stored.modelParams).toEqual([{ id: "reasoning_effort", value: "xhigh" }]);
   expect(readFileSync(lineagePath, "utf8")).not.toContain("test-key-a");
   expect(readFileSync(lineagePath, "utf8")).not.toContain("PRIVATE_PROMPT_CANARY");
   await closeTestApp(app1);
@@ -75,7 +75,7 @@ test("completed follow-up after process restart resumes the SDK agent", async ()
   expect(app2.sdk.resumeCalls).toHaveLength(1);
   expect(app2.sdk.lastResume?.agentId).toBe(agentId);
   expect(app2.sdk.lastResume?.modelId).toBe("grok-4.6");
-  expect(app2.sdk.lastResume?.modelParams).toEqual([{ id: "effort", value: "xhigh" }]);
+  expect(app2.sdk.lastResume?.modelParams).toEqual([{ id: "reasoning_effort", value: "xhigh" }]);
   expect(app2.sdk.lastAllowlist).toEqual([]);
   expect(app2.sdk.lastCreate).toBeUndefined();
 });

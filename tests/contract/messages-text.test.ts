@@ -56,8 +56,8 @@ test("keeps the public model id and forwards explicit Cursor model parameters", 
   expect(res.status).toBe(200);
   expect(ctx.sdk.lastCreate?.modelId).toBe("grok-4.6");
   expect(ctx.sdk.lastCreate?.modelParams).toEqual([
-    { id: "effort", value: "xhigh" },
     { id: "fast", value: "false" },
+    { id: "reasoning_effort", value: "xhigh" },
   ]);
 });
 
@@ -112,7 +112,7 @@ test("conflicting model parameter extensions fail closed", async () => {
     body: JSON.stringify({
       model: "grok-4.6",
       reasoning_effort: "xhigh",
-      cursor_model_params: [{ id: "effort", value: "high" }],
+      cursor_model_params: [{ id: "reasoning_effort", value: "high" }],
       max_tokens: 32,
       messages: [{ role: "user", content: "hi" }],
     }),

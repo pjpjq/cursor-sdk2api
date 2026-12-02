@@ -137,7 +137,7 @@ async function main(): Promise<void> {
           requested: item.requested,
           id: item.id,
           how: item.how,
-          ...(item.id === "grok-4.6" ? { params: [{ id: "effort", value: "xhigh" }] } : {}),
+          ...(item.id === "grok-4.6" ? { params: [{ id: "reasoning_effort", value: "xhigh" }] } : {}),
         })),
         missing: resolved.missing,
       },

@@ -93,11 +93,11 @@ export function parseModelParams(raw: Record<string, unknown>): Array<{ id: stri
         : undefined;
   if (effort) {
     if (effort.length > 128) throw invalidRequest("reasoning_effort is too long");
-    const existing = params.get("effort");
+    const existing = params.get("reasoning_effort");
     if (existing && existing !== effort) {
-      throw invalidRequest("reasoning_effort conflicts with cursor_model_params effort");
+      throw invalidRequest("reasoning_effort conflicts with cursor_model_params reasoning_effort");
     }
-    params.set("effort", effort);
+    params.set("reasoning_effort", effort);
   }
 
   return [...params.entries()]

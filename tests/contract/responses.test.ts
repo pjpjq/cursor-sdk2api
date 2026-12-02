@@ -537,8 +537,8 @@ test("reasoning_effort reuses existing model parameter rules", async () => {
   expect(res.status).toBe(200);
   expect(ctx.sdk.lastCreate?.modelId).toBe("grok-4.6");
   expect(ctx.sdk.lastCreate?.modelParams).toEqual([
-    { id: "effort", value: "xhigh" },
     { id: "fast", value: "false" },
+    { id: "reasoning_effort", value: "xhigh" },
   ]);
 });
 
